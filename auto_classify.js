@@ -2,9 +2,11 @@ const https = require('https');
 const http = require('http');
 
 // Configuración desde variables de entorno (GitHub Secrets)
-const PLEX_URL = process.env.PLEX_URL || 'http://192.168.1.107:32400';
-const TOKEN = process.env.PLEX_TOKEN || '';
-const IS_REMOTE = PLEX_URL.startsWith('https');
+const PLEX_URL = (process.env.PLEX_URL || 'http://192.168.1.107:32400').trim().replace(/\/+$/, '');
+const TOKEN = (process.env.PLEX_TOKEN || '').trim();
+
+console.log(`DEBUG: PLEX_URL configurada: ${PLEX_URL ? PLEX_URL.substring(0, 30) + '...' : 'VACÍA'}`);
+console.log(`DEBUG: PLEX_TOKEN configurado: ${TOKEN ? 'SI (' + TOKEN.length + ' chars)' : 'NO'}`);
 
 function httpRequest(method, path) {
     return new Promise((resolve, reject) => {

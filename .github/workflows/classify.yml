@@ -2,10 +2,11 @@ name: Plex Auto-Classify
 
 on:
   schedule:
-    # Ejecutar cada 6 horas
     - cron: '0 */6 * * *'
   workflow_dispatch:
-    # Permite ejecutar manualmente desde GitHub
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   classify:
@@ -15,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Clasificar películas nuevas
         env:
